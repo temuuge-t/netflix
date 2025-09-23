@@ -13,7 +13,7 @@ interface MovieType {
   overview: string;
 }
 
-function page({ params }: { params: Promise<{ id: string }> }) {
+function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [movie, setMovie] = useState<MovieType | null>(null);
   const [showTrailer, setShowTrailer] = useState(false);
@@ -100,4 +100,4 @@ function page({ params }: { params: Promise<{ id: string }> }) {
   );
 }
 
-export default page;
+export default Page;

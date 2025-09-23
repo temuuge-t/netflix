@@ -15,15 +15,14 @@ interface MovieType {
 export default async function Home() {
   const movies = await getAllMovies();
   const featuredMovies = movies.results[0];
-  const IMAGE_BASE_URL = process.env.IMAGE_PATH;
+  const IMAGE_BASE_URL = process.env.NEXT_PUBLIC_IMAGE_PATH;
 
   return (
     <div className="bg-black text-white min-h-screen">
       <Header />
-      <div className="h-7"></div>
       {featuredMovies && (
         <div
-          className="relative w-full h-[500px] bg-cover bg-top mt-16"
+          className="relative w-full h-[700px] bg-cover bg-top"
           style={{
             backgroundImage: `url(${IMAGE_BASE_URL}${featuredMovies.backdrop_path})`,
           }}
@@ -48,9 +47,11 @@ export default async function Home() {
           {movies.results.map((movie: MovieType) => (
             <Link key={movie.id} href={`/movie/${movie.id}`}>
               <div className="flex-shrink-0 cursor-pointer transform hover:scale-105 transition duration-300 w-44"></div>
-              <img
+              <Image
                 src={`${IMAGE_BASE_URL}${movie.poster_path}`}
                 alt={movie.title}
+                width={500}
+                height={320}
                 className="rounded-lg w-full h-80 object-cover"
               />
               <h3 className="text-lg font-semibold mt-2">{movie.title}</h3>

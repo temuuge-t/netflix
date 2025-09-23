@@ -24,8 +24,18 @@ function Page() {
 
   useEffect(() => {
     async function fetchMovies() {
-      const data = await getAllMovies();
-      setMovies(data.results);
+      try {
+        const data = await getAllMovies();
+        if (data && data.results) {
+          setMovies(data.results);
+        } else {
+          console.error("No results returned:", data);
+          setMovies([]);
+        }
+      } catch (err) {
+        console.error("Failed to fetch movies:", err);
+        setMovies([]);
+      }
     }
     fetchMovies();
   }, []);
